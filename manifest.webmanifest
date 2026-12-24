@@ -1,0 +1,17 @@
+{
+  "id": ".",
+  "name": "ADIS – Gestion de ventes",
+  "short_name": "ADIS",
+  "description": "Suivi du stock, des ventes et des performances de votre activité.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100d18",
+  "theme_color": "#24143b",
+  "icons": [
+    {"src":"./icons/adis-192.svg","sizes":"192x192","type":"image/svg+xml","purpose":"any maskable"},
+    {"src":"./icons/adis-512.svg","sizes":"512x512","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#24143b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/adis-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/adis-192.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>ADIS · Mon activité Vinted</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFF9FB;color:#49343D;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}body,dialog{--wine:#C96F91;--edge:#ece6e3;--dim:#786e71}button,input,select{font:inherit;color:inherit}button,a{cursor:pointer;transition:background .15s}button,a.link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #e6deda;border-radius:10px;padding:10px 15px;font-weight:550;color:var(--wine);text-decoration:none}button:hover,a.link:hover{background:#FCEEF3}button:focus-visible,a:focus-visible{outline:3px solid #D98EAA}.primary{background:var(--wine);color:#fff;border-color:transparent}.primary:hover{background:#B95D80}.quiet{border:0;background:none;padding:7px}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+aside{background:#fff;color:#704154;position:fixed;inset:auto 0 0 0;width:100%;height:82px;display:flex;flex-direction:row;align-items:center;justify-content:center;padding:8px 22px;overflow:visible;border-top:1px solid #f0dce4;box-shadow:0 -8px 28px #8f496510;z-index:4}#brand{display:none}#brand svg{width:38px}aside small{display:none}nav{display:flex;align-items:center;justify-content:center;gap:8px;width:min(100%,1120px)}aside button{display:flex;flex-direction:column;width:auto;min-width:105px;justify-content:center;color:#8b6675;border:0;background:transparent;gap:5px;margin:0;padding:9px 14px;font-weight:500;font-size:11px;border-radius:13px}aside button .icon{width:19px;height:19px}aside button:hover,aside .on{background:#FCEEF3;color:#B85F82}aside .on{font-weight:700}footer{position:absolute;right:18px;top:17px;margin:0;padding:0}footer button{font-size:0!important;padding:8px!important}footer button .icon{width:19px;height:19px}footer div{display:none}
+main{margin:0 auto;padding:34px clamp(20px,4vw,70px) 120px;max-width:1640px}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:28px}h1,h2,p{margin:0}h1{font:normal 37px/1.3 Georgia;letter-spacing:-1px;color:#8F4965}h2{font-size:17px;font-weight:620;letter-spacing:-.3px}.sub,p{font-size:13px;color:var(--dim);margin-top:5px}.cap{color:#A85F7D}.cards,.split,.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0}.box,.table{background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:0 3px 10px #51232b04;min-width:0}.box{padding:21px}.metric{font-size:13px;color:#65595d}.metric .icon{color:#C16D8D}.value{font-size:clamp(20px,2.1vw,32px);font-weight:600;letter-spacing:-.85px;margin:12px 0 2px;overflow-wrap:anywhere}.pos{color:#42705c}.neg{color:#a03943}.welcome{display:flex;align-items:center;justify-content:space-between;background:#F9E8EE;overflow:hidden;border-radius:16px;padding:20px 34px;gap:20px}.welcome h2{color:#8F4965;font:28px Georgia;margin:9px 0}.welcome p{max-width:410px;margin-bottom:18px;color:#795D69}.art{width:32%;max-height:182px}.split{grid-template-columns:1.65fr 1fr}.line{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid var(--edge);padding:13px 0;overflow-wrap:anywhere}.line:first-of-type{margin-top:13px}.line:last-child{padding-bottom:0}.line b{white-space:nowrap}strong{font-weight:600}.empty{text-align:center;padding:35px 18px;color:var(--dim)}.empty .icon{width:30px;height:30px;color:#bc909e;display:block;margin:0 auto 12px}.empty button{margin-top:16px}.tools{margin:20px 0}.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:15px 19px;border-bottom:1px solid var(--edge);white-space:nowrap}th{font-size:12px;font-weight:550;color:var(--dim);background:#FFFBFC}tr:last-child td{border-bottom:0}td button,td a.link{font-size:12px;padding:6px 11px}td:last-child{text-align:right}td:first-child{white-space:normal;overflow-wrap:anywhere;min-width:122px}td .sub,.line .sub{font-size:12px;margin:2px 0 0}.tag{padding:4px 10px;background:#FCEEF3;color:#87566B;border-radius:20px;font-size:12px}.green{color:#43705b;background:#FCEEF3}.warn{color:#A85F7D;background:#FFF1F5}
+input,select{padding:10px 12px;border:1px solid #e2dad7;background:#fff;border-radius:9px;min-width:0;max-width:100%}input:focus,select:focus{outline:2px solid #a3697d}dialog{border:none;border-radius:18px;padding:26px;width:min(510px,94vw);color:inherit;box-shadow:0 22px 100px #2c0f2030}dialog::backdrop{background:#2c15235c}.fields{grid-template-columns:1fr 1fr}.fields input,.fields select{display:block;width:100%;margin-top:6px;font-size:14px}label{font-size:13px;color:#55464b}.full{grid-column:1/-1}.fields p{background:#FFF3F7;padding:11px;border-radius:9px}.note{font-size:12px;color:var(--dim);margin-top:15px}#alert{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#37222b;color:white;padding:13px 20px;border-radius:12px;z-index:5}#error{color:#ab3749;margin-bottom:10px}.chart{display:flex;gap:10px;justify-content:space-around;align-items:end;height:167px;padding-top:15px}.chart div{display:grid;justify-items:center;gap:4px;font-size:11px;color:var(--dim)}.chart i{background:#C96F91;width:clamp(14px,3vw,42px);border-radius:6px 6px 1px 1px}
+
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:750;color:#B66B87}.hero-dashboard{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px 38px;margin:8px 0 30px;background:linear-gradient(115deg,#FCEEF3,#F8E2EA 65%,#F2D4E0);border:1px solid #F0D8E2;border-radius:24px;min-height:250px}.hero-copy h2{font:normal 30px Georgia;color:#744157;margin:12px 0 8px}.hero-copy p{font-size:14px;color:#8D6878}.hero-mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hero-mini span,.month-pill{background:#fff9;border:1px solid #fff;border-radius:30px;padding:8px 13px;color:#86586B;font-size:11px}.turnover-ring{width:205px;height:205px;flex:none;border-radius:50%;padding:11px;background:conic-gradient(#C96F91,#E8AFC3,#F2D4E0,#C96F91);box-shadow:0 8px 24px #a95f7d22}.ring-inner{height:100%;width:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:16px}.ring-inner span{font-size:9px;letter-spacing:1.2px;font-weight:750;color:#A16A80}.ring-inner strong{font-size:24px;color:#704154;margin:10px 0 4px;letter-spacing:-1px}.ring-inner small{font-size:11px;color:#9B7C89}.section-heading,.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.section-heading h2{font-size:20px;color:#533346}.section-heading p,.panel-head p{margin-top:3px}.period-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}.period-card,.panel{background:#fff;border:1px solid #F0E3E8;border-radius:17px;padding:19px;box-shadow:0 4px 18px #8f496508;min-width:0}.period-label{font-size:12px;color:#987787;font-weight:650}.period-ca{font-size:clamp(20px,2vw,27px);font-weight:700;color:#704154;margin:12px 0 15px;overflow-wrap:anywhere}.period-bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #F4E9ED;padding-top:9px;margin-top:8px;font-size:11px;color:#987787}.period-bottom strong{font-size:12px}.dashboard-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel h2{font-size:16px;color:#58394A}.summary-lines{margin-top:14px}.recent-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #F1E8EC}.recent-row strong{display:block;font-size:12px}.recent-row small{display:block;color:#9A8490;font-size:11px;margin-top:3px}.recent-row>strong{white-space:nowrap}.panel .line{font-size:12px}.panel .line:first-of-type{margin-top:8px}
+
+
+.launch-screen{max-width:1120px;margin:10px auto 0;padding:28px 34px 34px;background:linear-gradient(135deg,#FDF4F7,#F8E5EC 58%,#F2D6E1);border:1px solid #F0D8E2;border-radius:26px;min-height:calc(100vh - 190px);display:flex;flex-direction:column;justify-content:space-between}.launch-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.launch-center{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;min-height:380px}.launch-ring{width:clamp(300px,38vw,420px);height:clamp(300px,38vw,420px);padding:16px;box-shadow:0 12px 35px #a95f7d20}.launch-ring .ring-inner strong{font-size:clamp(34px,4vw,48px)}.launch-caption{font:18px Georgia;color:#8E6376;margin-top:22px}.launch-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.launch-stat{background:#ffffffc9;border:1px solid #fff;border-radius:15px;padding:16px;min-width:0}.launch-stat span{display:block;color:#987787;font-size:12px}.launch-stat strong{display:block;color:#704154;font-size:20px;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:820px){.launch-screen{min-height:calc(100vh - 170px);padding:20px 16px}.launch-center{min-height:340px}.launch-ring{width:min(78vw,340px);height:min(78vw,340px)}.launch-ring .ring-inner strong{font-size:34px}.launch-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
+@media(max-width:820px){aside{height:76px;padding:6px 8px}nav{justify-content:flex-start;overflow-x:auto;gap:3px}aside button{min-width:75px;padding:8px 7px;font-size:10px}footer{right:7px;top:12px}main{margin:0;padding:22px 14px 105px}h1{font-size:30px}.cards{gap:9px}.box{padding:15px}.fields{grid-template-columns:1fr}.hero-dashboard{padding:22px;min-height:0}.hero-copy h2{font-size:24px}.turnover-ring{width:150px;height:150px;padding:8px}.ring-inner strong{font-size:18px}.period-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.period-card,.panel{padding:14px}.dashboard-bottom{grid-template-columns:1fr}.section-heading{align-items:flex-start}.month-pill{font-size:10px}} 
+@media(max-width:520px){.hero-dashboard{flex-direction:column;align-items:flex-start}.turnover-ring{align-self:center}.period-ca{font-size:22px}.period-bottom{font-size:10px}}
+@media print{aside,button,.tools,#alert,.welcome,.quiet,.primary{display:none}main{margin:0;padding:0}.box,.table{break-inside:avoid;overflow:visible}td,th{padding:5px}}
+
+/* Thème ADIS : noir profond et violet soutenu */
+:root{color-scheme:dark}
+body{background:#09090D;color:#EAE7F0}
+body,dialog{--wine:#7046A8;--edge:#2A2633;--dim:#A49BAD}
+button,a.link{background:#191620;border-color:#332C40;color:#A987D8}
+button:hover,a.link:hover{background:#292136}
+button:focus-visible,a:focus-visible{outline-color:#7650B8}
+.primary{background:#7046A8;color:#fff;border-color:transparent}
+.primary:hover{background:#5D388F}
+aside{background:#111016;color:#C4A5EC;border-top-color:#30263D;box-shadow:0 -8px 28px #0008}
+aside button{color:#A49BAD;background:transparent}
+aside button:hover,aside .on{background:#292136;color:#B895E8}
+h1{color:#B895E8}
+.sub,p{color:#A49BAD}
+.cap,.eyebrow{color:#A987D8}
+.box,.table,.period-card,.panel{background:#15131B;border-color:#2A2633;box-shadow:0 4px 18px #0005}
+.metric{color:#C5BECE}.metric .icon,.chart i{color:#A987D8}
+.value,.period-ca{color:#D7C6F0}
+.welcome{background:#211A2B}.welcome h2{color:#C5A8EA}.welcome p{color:#B7A9C6}
+.empty{color:#A49BAD}.empty .icon{color:#A987D8}
+th{background:#1B1822;color:#B7AFC1}th,td{border-bottom-color:#2A2633}
+.tag,.green,.warn{background:#292136;color:#C3A6E8}
+input,select{background:#17141D;border-color:#383044;color:#EAE7F0}
+input:focus,select:focus{outline-color:#7650B8}
+label{color:#C5BECE}.fields p{background:#211A2B}
+#alert{background:#211A2B;color:#F4EFFA}#error{color:#E58B9B}
+.chart div{color:#A49BAD}.chart i{background:#7650B8}
+.hero-dashboard{background:linear-gradient(115deg,#17131F,#21182E 65%,#2B1D3D);border-color:#3A2B50}
+.hero-copy h2{color:#D2B9F0}.hero-copy p{color:#B7A9C6}
+.hero-mini span,.month-pill{background:#211A2B;border-color:#40334F;color:#C5A8EA}
+.turnover-ring{background:conic-gradient(#4B2D70,#7950B4,#A17ACD,#4B2D70);box-shadow:0 8px 24px #0008}
+.ring-inner{background:#111016}
+.ring-inner span{color:#B895E8}.ring-inner strong{color:#E5D8F5}.ring-inner small{color:#A49BAD}
+.section-heading h2,.panel h2{color:#D9C9EC}
+.period-label,.period-bottom{color:#A49BAD}.period-bottom{border-top-color:#302A3A}
+.recent-row{border-top-color:#302A3A}.recent-row small{color:#A49BAD}
+.launch-screen{background:linear-gradient(145deg,#0D0C12,#17121F 58%,#21172E);border-color:#342742}
+.launch-ring{box-shadow:0 12px 35px #0009}
+.launch-stats .launch-stat{background:#17141D;border-color:#342B40}
+.launch-stat span{color:#A49BAD}.launch-stat strong{color:#D7C6F0}
+.pos{color:#75C69A}.neg{color:#E58B9B}
+@media(max-width:820px){aside{background:#111016}}
+
+
+/* ADIS — thème noir & violet profond */
+:root{color-scheme:dark}
+body,dialog{background:#09090D;color:#ECEAF2;--wine:#6840A8;--edge:#292431;--dim:#A49BAF}
+body{background:#09090D;color:#ECEAF2}
+button,input,select{color:#ECEAF2}
+button,a.link{background:#17141E;border-color:#332B40;color:#A78AD7}
+button:hover,a.link:hover{background:#241B31}
+button:focus-visible,a:focus-visible,input:focus,select:focus{outline-color:#7650B8}
+.primary{background:#6840A8;color:#fff;border-color:#6840A8}
+.primary:hover{background:#57348F}
+aside{background:#100E15;color:#C9B8E5;border-color:#292431;box-shadow:0 -8px 28px #0008}
+aside button{color:#9588A8}
+aside button:hover,aside .on{background:#241B31;color:#B99AE8}
+main{color:#ECEAF2}
+h1{color:#C1A5EB}
+h2,.section-heading h2,.panel h2{color:#E8E0F2}
+.sub,p,.metric,.period-label,.period-bottom,.panel .line,.note{color:#A49BAF}
+.box,.table,.period-card,.panel{background:#131119;border-color:#292431;box-shadow:0 4px 18px #0005}
+.value,.period-ca{color:#D7C5F2}
+.metric .icon,.cap,.eyebrow{color:#A78AD7}
+.welcome,.hero-dashboard{background:linear-gradient(115deg,#17121F,#21172F 65%,#281A3A);border-color:#392B4B}
+.welcome h2,.hero-copy h2{color:#E6D9F5}
+.welcome p,.hero-copy p{color:#B4A6C5}
+.hero-mini span,.month-pill{background:#211A2B;border-color:#392B4B;color:#C6B2E5}
+.turnover-ring{background:conic-gradient(#4C2B7C,#7950B4,#A17BD2,#4C2B7C);box-shadow:0 8px 28px #0008}
+.ring-inner{background:#100E15}
+.ring-inner span{color:#A78AD7}
+.ring-inner strong{color:#E8DDF5}
+.ring-inner small{color:#A49BAF}
+.period-bottom,.line,.recent-row{border-color:#292431}
+.tag{background:#261D34;color:#C7A9F0}
+.green{color:#8ED2A8;background:#183024}
+.warn{color:#E2B978;background:#35291B}
+.neg{color:#F08D9A}
+.pos{color:#8ED2A8}
+input,select{background:#17141E;border-color:#393143}
+dialog{background:#14111A;color:#ECEAF2}
+dialog::backdrop{background:#000B}
+label{color:#C5B9D2}
+.fields p{background:#211A2B}
+th{background:#191520;color:#B6A9C3}
+td,th{border-color:#292431}
+.empty .icon{color:#9D7ACB}
+#alert{background:#39244E;color:#fff}
+.chart i{background:#7650B8}
+.launch-screen{background:radial-gradient(ellipse at 50% 40%,#241A33 0%,#15111D 55%,#0E0C13 100%);border-color:#352843}
+.launch-stat{background:#17141E;border-color:#332B40}
+.launch-stat span{color:#A49BAF}
+.launch-stat strong{color:#D7C5F2}
+.monthly-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:end;height:230px;padding:18px 4px 0}
+.month-column{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+.month-value{font-size:10px;color:#B9A9C9;white-space:nowrap;transform:rotate(-35deg);height:30px}
+.month-bar-track{height:145px;width:min(100%,34px);display:flex;align-items:flex-end;background:#211B2A;border-radius:7px 7px 3px 3px;overflow:hidden}
+.month-bar-track i{display:block;width:100%;min-height:0;background:linear-gradient(180deg,#A27BD5,#5B378E);border-radius:7px 7px 2px 2px}
+.month-column>span{font-size:11px;color:#A49BAF;text-transform:capitalize}
+.trend-panel{margin-bottom:18px}
+.trend-total{font-size:15px;font-weight:700;color:#D7C5F2;white-space:nowrap}
+.trend-insights{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #292431;margin-top:18px;padding-top:14px}
+.trend-insights div{display:grid;gap:5px}
+.trend-insights span{font-size:11px;color:#A49BAF}
+.trend-insights strong{font-size:13px;color:#D7C5F2}
+@media(max-width:820px){.monthly-chart{gap:4px;height:205px}.month-value{font-size:8px;transform:rotate(-50deg)}.month-bar-track{height:125px;width:min(100%,22px)}.month-column>span{font-size:9px}.trend-insights{grid-template-columns:1fr}.launch-ring{width:min(78vw,340px);height:min(78vw,340px)}}
+
+
+/* Accueil : anneau violet plus généreux, avec un relief doux */
+.launch-ring{
+  padding:25px;
+  background:conic-gradient(
+    from -18deg,
+    #4B2875 0deg,
+    #7043A4 72deg,
+    #9165C2 145deg,
+    #A17AD0 205deg,
+    #7950B0 280deg,
+    #4B2875 360deg
+  );
+  border:1px solid #A987D2;
+  box-shadow:
+    0 0 0 5px #6B469333,
+    0 13px 32px #000A,
+    inset 0 2px 5px #D8C1F455;
+}
+.launch-ring .ring-inner{
+  border:2px solid #342348;
+  box-shadow:
+    inset 0 3px 8px #0008,
+    0 1px 0 #B18BD544;
+}
+@media(max-width:820px){
+  .launch-ring{padding:21px}
+}
+
+</style></head>
+<body><aside><div id="brand"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#eeddd0"/><path fill="#C96F91" fill-rule="evenodd" d="M6 35v-2l3-1 11-23h4l11 23 3 1v2H24v-2l4-1-2.5-6H15l-2.5 6 4 1v2zm10-12h8l-4-9Z"/><path fill="#D98EAA" d="m33 6 1.4 4.3L39 12l-4.6 1.6L33 18l-1.6-4.4L27 12l4.4-1.7Z"/></svg>ADIS</div><nav id="nav"></nav><footer><button data-a="backup" id="backup">Sauvegardes</button><div>Stockage local</div></footer></aside>
+<main><header><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="row" id="actions"></div></header><section id="body"></section></main>
+<dialog id="modal"><form id="form"><div class="row"><h2 id="heading"></h2><button class="quiet" type="button" data-a="close" aria-label="Fermer">✕</button></div><div class="fields" id="fields"></div><div id="error" role="alert"></div><div class="row" id="buttons"></div></form></dialog><div id="alert" role="status" hidden></div>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), money=n=>(n/100).toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),today=()=>iso(new Date()),date=d=>d.split('-').reverse().join('/'),month=()=>today().slice(0,7),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),id=()=>crypto.randomUUID();
+const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5','M4 7h16l1 14H3L4 7z M8 10V6a4 4 0 0 1 8 0v4','M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2z M9 9h6 M9 13h4','M15 21v-2a6 6 0 0 0-12 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 4q6 3 0 7 M18 14q4 1 3 7','M3 20h18 M5 16v-5 M12 16V4 M19 16V8','M4 4h16v16H4z M9 4v6h6V4 M8 20v-6h8v6','M12 5v14 M5 12h14','M3 17l7-7 4 4 7-9 M14 5h7v7','M21 7H5a2 2 0 0 1 0-4h13v4 M3 5v14q0 2 2 2h16V7 M21 12h-6v4h6'];
+const icon=n=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>',btn=(a,t,c='')=>'<button type="button" class="'+c+'" data-a="'+a+'">'+t+'</button>',pages=['Tableau de bord','Stock & achats','Ventes','Dépenses','Fournisseurs','Rapports'],actions=['Ajouter','Ajouter un article','Nouvelle vente','Ajouter une dépense','Ajouter un fournisseur','Exporter en CSV'],desc=['Votre activité Vinted en un coup d’œil.','Un article par pièce achetée, frais d’acquisition compris.','Suivez les encaissements et les retours.','Emballages, transport et autres frais hors achats de stock.','Vos contacts, leurs articles et vos achats.','Résultats et mouvements de trésorerie par période.'];
+$('backup').innerHTML=icon(6)+'Sauvegardes';
+const key='adis.v1',blank=()=>({version:1,items:[],sales:[],costs:[],people:[]});
+let db=blank(),page=-1,period='',filter='',query='',timer,raw,blocked=false;
+function flash(t){$('alert').textContent=t;$('alert').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('alert').hidden=true,4100)}
+function validate(d){
+ if(d?.version!==1)throw Error('Sauvegarde incompatible.');
+ const ids=new Set(),ok=b=>{if(!b)throw Error('Données invalides ou incomplètes.')},txt=s=>typeof s==='string'&&s.length<=250,price=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999,day=s=>txt(s)&&/^\d{4}-\d\d-\d\d$/.test(s)&&iso(new Date(s+'T12:00'))===s;
+ for(let a of [d.items,d.people,d.sales,d.costs]){ok(Array.isArray(a)&&a.length<=50000);for(let x of a){ok(txt(x.id)&&/^[a-f0-9-]{36}$/.test(x.id)&&!ids.has(x.id));ids.add(x.id)}}
+ const names=new Set(),sup=new Set(d.people.map(x=>x.id)),items=new Map(d.items.map(x=>[x.id,x])),last=new Map();
+ for(let x of d.people)ok(txt(x.name)&&x.name&&txt(x.phone)&&(!x.phone||/^[1-9]\d{6,14}$/.test(x.phone))&&txt(x.note));
+ for(let x of d.items){ok(txt(x.name)&&x.name&&txt(x.brand)&&txt(x.ref)&&x.ref&&!names.has(x.ref.toLowerCase())&&price(x.cost)&&day(x.date)&&(!x.supplier||sup.has(x.supplier)));names.add(x.ref.toLowerCase())}
+ for(let x of d.costs)ok(txt(x.name)&&x.name&&txt(x.category)&&day(x.date)&&price(x.cost)&&x.cost);
+ for(let s of d.sales){let i=items.get(s.item);ok(i&&day(s.date)&&s.date>=(last.get(s.item)||i.date)&&price(s.price)&&s.price&&price(s.net)&&price(s.other)&&(!s.back||(day(s.back)&&s.back>=s.date)));last.set(s.item,s.back||'9999-12-31')}
+ return d
+}
+try{raw=localStorage.getItem(key);if(raw!==null)db=validate(JSON.parse(raw))}catch{blocked=true}
+function save(next,msg='Enregistré sur cet appareil'){
+ validate(next);if(blocked||localStorage.getItem(key)!==raw)throw Error('Stockage indisponible ou modifié dans un autre onglet. Rechargez la page.');
+ const data=JSON.stringify(next);localStorage.setItem(key,data);raw=data;db=next;$('modal').close();filter=query='';period='';render();flash(msg)
+}
+const item=s=>db.items.find(x=>x.id===s.item),person=x=>db.people.find(p=>p.id===x.supplier)?.name||'Sans fournisseur',sale=x=>db.sales.find(s=>s.item===x.id&&!s.back),profit=s=>s.net-s.other-item(s).cost,age=x=>Math.round((Date.parse(today())-Date.parse(x.date))/86400000),signed=n=>'<strong class="'+(n<0?'neg':n>0?'pos':'')+'">'+money(n)+'</strong>';
+function stats(m){
+ const inside=x=>x.startsWith(m),sold=db.sales.filter(x=>inside(x.date)),back=db.sales.filter(x=>x.back&&inside(x.back)),diff=f=>sum(sold,f)-sum(back,f),buy=sum(db.items.filter(x=>inside(x.date)),x=>x.cost),out=sum(db.costs.filter(x=>inside(x.date)),x=>x.cost),extra=sum(sold,x=>x.other),net=diff(x=>x.net),gain=net-diff(x=>item(x).cost)-extra-out;
+ return {buy,out,gain,net,extra,cash:net-buy-out-extra,ca:diff(x=>x.price),count:sold.length,returns:back.length,refund:sum(back,x=>x.net)}
+}
+const line=(a,b,c='')=>'<div class="line"><div>'+a+(c?'<div class="sub">'+c+'</div>':'')+'</div><b>'+b+'</b></div>',box=(a,b)=>'<div class="box"><h2>'+a+'</h2>'+b+'</div>',card=(a,b,c,i)=>'<div class="box"><div class="row metric">'+a+icon(i)+'</div><div class="value">'+b+'</div><p>'+c+'</p></div>',empty=(n,t,a)=>'<div class="empty">'+icon(n)+t+'<br>'+(a?btn(a,actions[n]):'')+'</div>';
+function movements(){
+ return [...db.items.map(x=>[x.date,'Achat',x.name,-x.cost]),...db.costs.map(x=>[x.date,'Dépense',x.name,-x.cost]),...db.sales.flatMap(s=>[[s.date,'Vente',item(s).name,s.net-s.other],...(s.back?[[s.back,'Retour',item(s).name,-s.net]]:[])])].reverse().sort((a,b)=>b[0].localeCompare(a[0]))
+}
+function periods(){let a=[...new Set([month(),...movements().map(x=>x[0].slice(0,7))])].sort().reverse();return '<select id="period" aria-label="Période">'+option('','Depuis le début',period)+a.map(m=>option(m,new Date(m+'-01T12:00').toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),period)).join('')+'</select>'}
+function overviewLegacy(){
+ let v=stats(period),stock=db.items.filter(x=>!sale(x)),ops=movements().filter(x=>x[0].startsWith(period)),report=page===5;
+ let h='<div class="cards">'+card('Chiffre d’affaires',money(v.ca),v.count+' vente'+(v.count>1?'s':'')+' · '+v.returns+' retour'+(v.returns>1?'s':''),2)+card('Bénéfice estimé',signed(v.gain),'Dépenses déduites',8)+card('Flux de trésorerie',signed(v.cash),'Entrées moins sorties',9)+card('Stock actuel',money(sum(stock,x=>x.cost)),stock.length+(stock.length>1?' articles disponibles':' article disponible'),1)+'</div>';
+ if(!report&&!db.items.length)h+='<div class="welcome"><div><span class="cap">Premiers pas</span><h2>Votre dressing commence ici.</h2><p>Ajoutez une première pièce et son coût d’achat. À la vente, ADIS calculera automatiquement votre bénéfice.</p>'+btn('item',icon(7)+' Ajouter un article','primary')+'</div><svg class="art" viewBox="0 0 280 186"><circle fill="#F4DCE5" cx="148" cy="94" r="87"/><g stroke="#A85F7D" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M35 173V27Q35 16 46 16H240Q250 16 250 27V173M24 173h22m193 0h22"/><g fill="#faf6ed"><path d="M82 15a6 6 0 1 1 9 5l-3 4v7L47 53h81L88 31"/><path d="M75 36Q88 56 101 36l25 15 13 43-22 8-7-15 5 60H60l6-60-8 15-21-8 14-43z" fill="#93a897"/><path d="M136 15a6 6 0 1 1 9 5l-3 4v7l-40 22h80l-40-22"/><path d="M129 36l13 8 13-8 27 16 12 35-20 8-8-16 5 78h-60l6-78-7 16-21-8 12-36z"/><path d="M142 44v113M129 36l-4 23 17-15 17 15-4-23"/><path d="M182 15a6 6 0 1 1 9 5l-3 4v7l-34 22h68l-34-22"/><path fill="#D98EAA" d="M176 36q11 20 24 0l24 15 13 74-20 5-8-44 4 56h-51l5-56-9 44-19-5 13-74z"/><path stroke="#E9B8CB" d="M171 43q18 24 34 0m-36 90h37"/></g></g></svg></div>';
+ let end=new Date((period||month())+'-01T12:00'),bars=Array.from({length:6},(_,i)=>{let d=new Date(end.getFullYear(),end.getMonth()+i-5,1);return [d.toLocaleDateString('fr-FR',{month:'short'}),stats(iso(d).slice(0,7)).ca]}),max=Math.max(1,...bars.map(a=>Math.abs(a[1])));
+ h+='<div class="split">'+box('Chiffre d’affaires · 6 mois',bars.some(a=>a[1])?'<div class="chart">'+bars.map(([m,v])=>'<div><b>'+money(v)+'</b><i style="height:'+Math.max(2,100*Math.abs(v)/max)+'px;background:'+(v<0?'#b96966':v?'#C96F91':'#dfd6d2')+'"></i>'+m+'</div>').join('')+'</div>':empty(5,'Les ventes des six derniers mois apparaîtront ici.'))+box('Trésorerie',line('Encaissements',money(v.net+v.refund))+line('Remboursements',money(v.refund))+line('Achats de stock',money(v.buy))+line('Frais de vente annexes',money(v.extra))+line('Dépenses',money(v.out)))+'</div>';
+ return h+box(report?'Journal de trésorerie':'Derniers mouvements',ops.length?ops.slice(0,report?ops.length:5).map(([d,t,n,v])=>line(esc(n),signed(v),date(d)+' · '+t)).join(''):empty(3,'Aucun mouvement sur cette période.'))+'<p class="note">Le stock est évalué au coût d’achat actuel. Les retours annulent la vente à la date du remboursement. Les frais annexes restent déduits. La trésorerie indique la variation, hors solde initial.</p>'
+}
+const add=['quick','item','sale','cost','person','csv'],option=(v,t,f)=>'<option value="'+esc(v)+'" '+(v===f?'selected':'')+'>'+esc(t)+'</option>',tag=(t,c='')=>'<span class="tag '+c+'">'+t+'</span>',name=(t,s)=>'<strong>'+esc(t)+'</strong><div class="sub">'+esc(s)+'</div>';
+function rows(){
+ const match=s=>s.toLowerCase().includes(query.toLowerCase()),r=[];
+ if(page===1)for(let x of [...db.items].reverse()){
+ let s=sale(x),a=age(x);if(!match([x.name,x.brand,x.ref,person(x)].join(' '))||(filter==='Vendus'&&!s)||(filter==='Disponibles'&&s)||(filter==='Plus de 60 jours'&&(s||a<=60)))continue;
+ r.push([name(x.name,[x.ref,x.brand].filter(Boolean).join(' · ')),date(x.date),esc(person(x)),money(x.cost),s?tag('Vendu','green'):tag(a+' j en stock',a>60?'warn':''),s?'':(db.sales.some(y=>y.item===x.id)?'':btn('item:'+x.id,'Modifier')+' ')+btn('sale:'+x.id,'Vendre')])
+ }
+ if(page===2)for(let s of [...db.sales].reverse()){
+ let x=item(s);if(!match([x.name,x.brand,x.ref].join(' '))||(filter==='Retours'&&!s.back)||(filter==='Encaissées'&&s.back))continue;
+ r.push([name(x.name,x.ref),date(s.date),money(s.price),money(s.net),money(x.cost+s.other),signed(s.back?-s.other:profit(s)),s.back?tag('Retour · '+date(s.back)):btn('return:'+s.id,'Retour')])
+ }
+ if(page===3)for(let x of [...db.costs].reverse())if(match(x.name+' '+x.category))r.push([esc(x.name),date(x.date),esc(x.category),money(x.cost),btn('cost:'+x.id,'Modifier')]);
+ if(page===4)for(let x of db.people)if(match(x.name+' '+x.note+' '+x.phone)){let a=db.items.filter(i=>i.supplier===x.id);r.push([name(x.name,x.note),x.phone?'+'+x.phone:'—',a.length,money(sum(a,i=>i.cost)),(x.phone?'<a class="link" href="https://wa.me/'+x.phone+'" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a> ':'')+btn('person:'+x.id,'Modifier')])}
+ const cols=['','Article|Achat|Fournisseur|Coût total|Statut|','Article|Date|Prix|Net reçu|Coûts¹|Bénéfice|','Dépense|Date|Catégorie|Montant|','Fournisseur|Téléphone|Articles|Achats|'][page];
+ $('list').innerHTML=r.length?'<table><thead><tr>'+cols.split('|').map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+r.map(row=>'<tr><td>'+row.join('</td><td>')+'</td></tr>').join('')+'</tbody></table>':empty(page,query||filter?'Aucun résultat.':'Aucune donnée pour le moment.',query||filter?'':add[page])
+}
+
+function rangeStats(start,end){
+ const inRange=d=>d>=start&&d<=end;
+ const sold=db.sales.filter(x=>inRange(x.date));
+ const back=db.sales.filter(x=>x.back&&inRange(x.back));
+ const diff=f=>sum(sold,f)-sum(back,f);
+ const buy=sum(db.items.filter(x=>inRange(x.date)),x=>x.cost);
+ const out=sum(db.costs.filter(x=>inRange(x.date)),x=>x.cost);
+ const extra=sum(sold,x=>x.other);
+ const net=diff(x=>x.net);
+ const gain=net-diff(x=>item(x).cost)-extra-out;
+ return {ca:diff(x=>x.price),gain,net,buy,out,extra,count:sold.length,returns:back.length};
+}
+function dateRanges(){
+ const now=new Date(), day=iso(now);
+ const monday=new Date(now); monday.setDate(now.getDate()-(now.getDay()+6)%7);
+ const year=day.slice(0,4);
+ return [
+  ["Aujourd’hui",day,day],
+  ["Cette semaine",iso(monday),day],
+  ["Ce mois-ci",day.slice(0,7)+"-01",day],
+  ["Cette année",year+"-01-01",day]
+ ];
+}
+function overview(){
+ if(page===5)return overviewLegacy();
+ const now=new Date(), monthStart=iso(new Date(now.getFullYear(),now.getMonth(),1));
+ const monthEnd=iso(now), monthly=rangeStats(monthStart,monthEnd);
+ const stock=db.items.filter(x=>!sale(x));
+ const ranges=dateRanges();
+ const tiles=ranges.map(([label,start,end])=>{
+  const v=rangeStats(start,end);
+  return '<div class="period-card"><div class="period-label">'+label+'</div><div class="period-ca">'+money(v.ca)+'</div><div class="period-bottom"><span>Bénéfice</span>'+signed(v.gain)+'</div><div class="period-bottom"><span>'+v.count+' vente(s)</span><span>'+v.returns+' retour(s)</span></div></div>';
+ }).join("");
+ const recent=movements().slice(0,6);
+ const months=Array.from({length:12},(_,i)=>{
+  const d=new Date(now.getFullYear(),now.getMonth()-11+i,1);
+  const key=iso(d).slice(0,7);
+  return {key,label:d.toLocaleDateString('fr-FR',{month:'short'}),full:d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),...stats(key)};
+ });
+ const max=Math.max(1,...months.map(x=>x.ca));
+ const prev=stats(iso(new Date(now.getFullYear(),now.getMonth()-1,1)).slice(0,7));
+ const delta=monthly.ca-prev.ca;
+ const pct=prev.ca>0?Math.round(delta/prev.ca*100):null;
+ const best=months.reduce((a,b)=>b.ca>a.ca?b:a,months[0]);
+ const trend='<section class="panel trend-panel"><div class="panel-head"><div><h2>Évolution du chiffre d’affaires</h2><p>Comparaison des 12 derniers mois</p></div><span class="trend-total">'+money(sum(months,x=>x.ca))+'</span></div>'+
+  (months.some(x=>x.ca)?'<div class="monthly-chart">'+months.map(x=>'<div class="month-column" title="'+esc(x.full)+': '+money(x.ca)+'"><div class="month-value">'+(x.ca?money(x.ca):'—')+'</div><div class="month-bar-track"><i style="height:'+Math.max(x.ca?3:0,100*x.ca/max)+'%"></i></div><span>'+esc(x.label)+'</span></div>').join('')+'</div>':'<div class="empty">Les ventes apparaîtront ici au fil des mois.</div>')+
+  '<div class="trend-insights"><div><span>Ce mois vs mois précédent</span><strong class="'+(delta>=0?'pos':'neg')+'">'+(delta>0?'+':'')+money(delta)+(pct!==null?' · '+(pct>0?'+':'')+pct+'%':'')+'</strong></div><div><span>Meilleur mois sur 12 mois</span><strong>'+esc(best.label)+' · '+money(best.ca)+'</strong></div></div></section>';
+ return '<div class="section-heading"><div><h2>Performances</h2><p>Chiffre d’affaires et bénéfices par période.</p></div><span class="month-pill">'+now.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</span></div>'+
+  '<div class="period-grid">'+tiles+'</div>'+
+  trend+
+  '<div class="dashboard-bottom"><section class="panel"><div class="panel-head"><div><h2>Résumé du mois</h2><p>Depuis le 1er '+new Date(now.getFullYear(),now.getMonth(),1).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+'</p></div></div>'+
+  '<div class="summary-lines">'+line("Bénéfice estimé",signed(monthly.gain))+line("Montant net encaissé",money(monthly.net))+line("Achats de stock",money(monthly.buy))+line("Autres dépenses",money(monthly.out+monthly.extra))+line("Articles actuellement en stock",String(stock.length))+'</div></section>'+
+  '<section class="panel"><div class="panel-head"><div><h2>Derniers mouvements</h2><p>Les opérations les plus récentes.</p></div></div>'+
+  (recent.length?recent.map(([d,t,n,v])=>'<div class="recent-row"><div><strong>'+esc(n)+'</strong><small>'+esc(t)+' · '+date(d)+'</small></div>'+signed(v)+'</div>').join(""):'<div class="empty">Aucune opération pour le moment.</div>')+'</section></div>'+
+  '<p class="note">Le graphique compare le chiffre d’affaires de chaque mois sur les 12 derniers mois. Vos ventes et vos anciennes données restent enregistrées dans l’historique.</p>';
+}
+
+
+function landing(){
+ const now=new Date(),start=iso(new Date(now.getFullYear(),now.getMonth(),1)),end=iso(now);
+ const v=rangeStats(start,end);
+ const stock=db.items.filter(x=>!sale(x));
+ const soldThisMonth=db.sales.filter(x=>x.date>=start&&x.date<=end).length;
+ return '<section class="launch-screen"><div class="launch-top"><span class="eyebrow">ADIS · MON ACTIVITÉ</span></div><div class="launch-center"><div class="turnover-ring launch-ring"><div class="ring-inner"><strong>'+money(v.ca)+'</strong></div></div></div><div class="launch-stats"><div class="launch-stat"><span>Bénéfice estimé</span><strong>'+money(v.gain)+'</strong></div><div class="launch-stat"><span>Ventes du mois</span><strong>'+soldThisMonth+'</strong></div><div class="launch-stat"><span>Articles en stock</span><strong>'+stock.length+'</strong></div><div class="launch-stat"><span>Dépenses du mois</span><strong>'+money(v.out+v.extra)+'</strong></div></div></section>';
+}
+
+function render(){
+ $('nav').innerHTML=btn('home',icon(0)+'Accueil',page===-1?'on':'')+pages.map((t,i)=>i===3?'':btn('go:'+i,icon(i)+t,page===i?'on':'')).join('');
+ $('title').textContent=page===-1?'Accueil':pages[page];$('subtitle').textContent=page===-1?'':' '+desc[page];
+ if(blocked){$('body').textContent='Stockage inaccessible ou données illisibles. Les écritures sont bloquées pour préserver les données. Vérifiez les autorisations du navigateur.';return}
+ if(page===-1){$('actions').innerHTML='';$('body').innerHTML=landing();return}
+ $('actions').innerHTML=([0,5].includes(page)?periods():'')+(page===5?btn('print','Imprimer'):'')+btn(add[page],(page!==5?icon(7):'')+actions[page],'primary');
+ if(page===0||page===5){$('body').innerHTML=overview();$('period').onchange=e=>{period=e.target.value;render()};return}
+ let filters=page===1?['Disponibles','Vendus','Plus de 60 jours']:page===2?['Encaissées','Retours']:[];
+ $('body').innerHTML='<div class="tools"><input type="search" id="search" placeholder="Rechercher…" aria-label="Rechercher">'+(filters.length?'<select id="filter" aria-label="Filtrer"><option value="">Tous les statuts</option>'+filters.map(f=>option(f,f,filter)).join('')+'</select>':'')+'</div><div class="table" id="list"></div>'+(page===2?'<p class="note">¹ Achat et frais annexes. Une vente retournée conserve uniquement les frais annexes à votre charge.</p>':'');
+ $('search').oninput=e=>{query=e.target.value;rows()};if($('filter'))$('filter').onchange=e=>{filter=e.target.value;rows()};rows()
+}
+function field(k,t,type='text',v='',opt='required'){return '<label '+(k==='name'||k==='item'?'class="full"':'')+'>'+t+'<input name="'+k+'" type="'+type+'" '+(type==='date'?'max="'+today()+'" min="1900-01-01"':'maxlength="120"')+' value="'+esc(v)+'" '+opt+'></label>'}
+const select=(k,t,options)=>'<label class="full">'+t+'<select required name="'+k+'">'+options+'</select></label>',amount=(k,t,v='')=>field(k,t+' (€)','text',v,'required inputmode="decimal"'),note=t=>'<p class="full">'+t+'</p>',euro=n=>(n/100).toFixed(2).replace('.',',');
+function cents(v){if(!/^\d{1,7}([.,]\d{1,2})?$/.test(v))throw Error('Indiquez un montant positif avec deux décimales au maximum.');const [a,b='']=v.split(/[.,]/);return Number(a)*100+Number(b.padEnd(2,'0'))}
+function popup(t,h,fn,submit='Enregistrer'){
+ $('heading').textContent=t;$('fields').innerHTML=h;$('buttons').innerHTML=fn?btn('close','Annuler')+'<button class="primary">'+submit+'</button>':'';$('error').textContent='';
+ $('form').onsubmit=async e=>{e.preventDefault();if(!fn)return;try{let data=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,typeof v==='string'?v.trim():v]));if('name'in data&&!data.name)throw Error('Veuillez saisir un nom.');await fn(data,structuredClone(db))}catch(err){$('error').textContent=err.message}};
+ $('modal').showModal()
+}
+function download(file,str){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([str],{type:file.endsWith('csv')?'text/csv;charset=utf-8':'application/json'}));a.download='ADIS-'+today()+file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function act(k,i){
+ if(k==='close')return $('modal').close();
+ if(k==='home'){page=-1;filter=query='';render();return}
+ if(k==='go'){page=+i;filter=query='';render();return}
+ if(blocked)return;
+ const dt=field('date','Date','date',today()),available=db.items.filter(x=>!sale(x));
+ if(k==='quick')popup('Ajouter une opération',[1,2,3,4].map(n=>btn(add[n],icon(n)+actions[n])).join(''));
+ if(k==='item'){let a=db.items.find(y=>y.id===i);popup(a?'Modifier l’article':'Nouvel article',field('name','Article')+field('brand','Marque','text','','')+field('ref','Référence','text','V-'+String(db.items.length+1).padStart(4,'0'))+dt+amount('cost','Achat avec frais')+'<label class="full">Fournisseur<select name="supplier"><option value="">Sans fournisseur</option>'+db.people.map(x=>option(x.id,x.name)).join('')+'</select></label>',(x,d)=>{
+ if(!x.ref||d.items.some(y=>y.id!==i&&y.ref.toLowerCase()===x.ref.toLowerCase()))throw Error('Choisissez une référence unique.');let updated={...x,id:i||id(),cost:cents(x.cost)};if(i)Object.assign(d.items.find(y=>y.id===i),updated);else d.items.push(updated);save(d)});if(a)for(let k of ['name','ref','brand','cost','date','supplier'])$('form').elements.namedItem(k).value=k==='cost'?euro(a.cost):a[k] }
+ if(k==='sale'){
+ if(!available.length)return popup('Nouvelle vente',note('Ajoutez d’abord une pièce disponible dans le stock.')+btn('item','Ajouter un article','primary'));
+ popup('Vente encaissée',select('item','Article · coût d’achat',available.map(x=>option(x.id,x.name+' · '+x.ref+' · '+money(x.cost),i)).join(''))+dt+amount('price','Prix de vente')+amount('net','Net reçu après frais')+amount('other','Autres coûts','0')+note('Saisissez le montant réellement reçu. Ne déduisez pas deux fois les mêmes frais.')+'<strong class="full" id="preview"></strong>',(x,d)=>{
+ const s={...x,id:id(),price:cents(x.price),net:cents(x.net),other:cents(x.other),back:''};
+ if(!s.price||!s.net)throw Error('Vérifiez le prix et le net encaissé.');if(s.date<item(s).date||d.sales.some(y=>y.item===x.item&&y.back>s.date))throw Error('La date précède l’achat ou le dernier retour.');d.sales.push(s);save(d)});
+ $('fields').oninput=()=>{if(!$('preview'))return;let f=$('form').elements;try{$('preview').textContent='Bénéfice estimé · '+money(cents(f.net.value)-cents(f.other.value)-item({item:f.item.value}).cost)}catch{$('preview').textContent=''}}
+ }
+ if(k==='return'){let s=db.sales.find(x=>x.id===i);popup('Retour intégral',note('Réintégrer « '+esc(item(s).name)+' » au stock et rembourser le net reçu de '+money(s.net)+' ? Les autres coûts de '+money(s.other)+' restent à votre charge.')+dt,(x,d)=>{if(x.date<s.date)throw Error('Le retour doit suivre la vente.');d.sales.find(x=>x.id===i).back=x.date;save(d,'Retour enregistré et stock mis à jour')},'Confirmer le retour')}
+ if(k==='cost'){let a=db.costs.find(x=>x.id===i);popup(a?'Modifier la dépense':'Nouvelle dépense',field('name','Intitulé','text',a?.name)+field('date','Date','date',a?.date||today())+amount('cost','Montant',a?euro(a.cost):'')+field('category','Catégorie','text',a?.category||'Autres')+note('Les achats de pièces sont déjà comptés dans Stock & achats.'),(x,d)=>{let o={...x,id:i||id(),cost:cents(x.cost)};if(!o.cost)throw Error('Saisissez un montant supérieur à zéro.');if(!i&&d.costs.some(y=>y.date===o.date&&y.cost===o.cost&&y.name===o.name)&&!confirm('Dépense identique déjà enregistrée. Ajouter quand même ?'))return;if(i)Object.assign(d.costs.find(y=>y.id===i),o);else d.costs.push(o);save(d)})}
+ if(k==='person'){let a=db.people.find(x=>x.id===i);popup(a?'Modifier le contact':'Nouveau fournisseur',field('name','Nom ou pseudo','text',a?.name)+field('phone','WhatsApp avec indicatif','tel',a?.phone?'+'+a.phone:'','placeholder="+33 6…"')+field('note','Spécialité ou note','text',a?.note,'')+note('Numéro facultatif au format international. Le lien WhatsApp ouvre la conversation sans envoyer de message.'),(x,d)=>{if(x.phone&&!/^(\+|00)[\d ().-]+$/.test(x.phone))throw Error('Commencez par + et l’indicatif du pays.');x.phone=x.phone.replace(/^00/,'').replace(/\(0\)/g,'').replace(/\D/g,'');if(x.phone&&!/^[1-9]\d{6,14}$/.test(x.phone))throw Error('Numéro international invalide.');if(i)Object.assign(d.people.find(y=>y.id===i),x);else d.people.push({...x,id:id()});save(d)})}
+ if(k==='print')window.print();
+ if(k==='csv'){let v=stats(period);const cell=v=>'"'+String(v).replaceAll('"','""')+'"';download('.csv','\ufeff'+[['Date','Opération','Libellé','Flux EUR'],...movements().filter(x=>x[0].startsWith(period)).map(([d,t,n,c])=>[d,t,/^[=+@\-\t\r]/.test(n)?"'"+n:n,euro(c)]),[],['Période',period||'Total'],['CA',euro(v.ca)],['Bénéfice estimé',euro(v.gain)],['Flux net',euro(v.cash)]].map(r=>r.map(cell).join(';')).join('\r\n'))}
+ if(k==='backup')popup('Sauvegardes',note('Les données sont conservées dans ce navigateur, sur cet appareil. Gardez le fichier HTML au même endroit et évitez la navigation privée. Téléchargez régulièrement une copie. Le JSON contient aussi les contacts, gardez-le privé.')+btn('json','Télécharger la sauvegarde','full primary')+'<label class="full">Restaurer une sauvegarde JSON<input type="file" name="file" accept=".json" required></label>',async(x,d)=>{let data=validate(JSON.parse(await x.file.text()));if(confirm('Remplacer toutes les données locales par cette sauvegarde de '+data.items.length+' article(s) et '+data.sales.length+' vente(s) ?'))save(data,'Sauvegarde restaurée')},'Restaurer');
+ if(k==='json')download('.json',JSON.stringify(db))
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b)act(...b.dataset.a.split(':'))});
+window.addEventListener('storage',e=>{if(e.key===key||!e.key)flash('Données modifiées ailleurs. Rechargez la page.')});
+render();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script></body></html>
