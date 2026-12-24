@@ -1,11 +1,7 @@
 <!doctype html>
 <html lang="fr"><head>
-<meta charset="utf-8">
-<meta name="theme-color" content="#24143b">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/adis-192.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icons/adis-192.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100E15"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/adis-192.svg">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://xcdqqncmtopzgsbnxkkz.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'">
 <title>ADIS · Mon activité Vinted</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#FFF9FB;color:#49343D;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}body,dialog{--wine:#C96F91;--edge:#ece6e3;--dim:#786e71}button,input,select{font:inherit;color:inherit}button,a{cursor:pointer;transition:background .15s}button,a.link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #e6deda;border-radius:10px;padding:10px 15px;font-weight:550;color:var(--wine);text-decoration:none}button:hover,a.link:hover{background:#FCEEF3}button:focus-visible,a:focus-visible{outline:3px solid #D98EAA}.primary{background:var(--wine);color:#fff;border-color:transparent}.primary:hover{background:#B95D80}.quiet{border:0;background:none;padding:7px}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -160,8 +156,10 @@ td,th{border-color:#292431}
   .launch-ring{padding:21px}
 }
 
+
+#authGate{position:fixed;inset:0;z-index:20;background:#09090D;display:flex;align-items:center;justify-content:center;padding:20px}#authCard{width:min(430px,100%);background:#15131B;border:1px solid #342B40;border-radius:22px;padding:28px;box-shadow:0 20px 70px #0009}#authCard h1{font-size:32px;margin:0 0 5px}#authCard p{color:#A49BAF;margin:0 0 20px}#authCard label{display:block;margin:13px 0;color:#C5BECE}#authCard input{width:100%;margin-top:6px}#authCard button{width:100%;margin-top:12px}#authError{color:#F08D9A;min-height:20px;font-size:13px;margin-top:10px}#cloudStatus{font-size:11px;color:#A49BAF;padding:6px 10px;text-align:center}#logoutBtn{position:fixed;top:10px;right:10px;z-index:8;font-size:11px;padding:7px 10px}#cloudBadge{position:fixed;top:10px;left:10px;z-index:7;font-size:10px;color:#B895E8;background:#17141E;border:1px solid #332B40;border-radius:20px;padding:6px 9px}
 </style></head>
-<body><aside><div id="brand"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#eeddd0"/><path fill="#C96F91" fill-rule="evenodd" d="M6 35v-2l3-1 11-23h4l11 23 3 1v2H24v-2l4-1-2.5-6H15l-2.5 6 4 1v2zm10-12h8l-4-9Z"/><path fill="#D98EAA" d="m33 6 1.4 4.3L39 12l-4.6 1.6L33 18l-1.6-4.4L27 12l4.4-1.7Z"/></svg>ADIS</div><nav id="nav"></nav><footer><button data-a="backup" id="backup">Sauvegardes</button><div>Stockage local</div></footer></aside>
+<body><section id="authGate"><div id="authCard"><h1>ADIS</h1><p>Connecte-toi à ton espace privé.</p><form id="authForm"><label>Adresse e-mail<input id="authEmail" type="email" autocomplete="username" required></label><label>Mot de passe<input id="authPassword" type="password" autocomplete="current-password" required></label><button class="primary" id="loginBtn" type="submit">Se connecter</button></form><div id="authError" role="alert"></div><div id="cloudStatus">Connexion sécurisée · Comptes sur invitation uniquement</div></div></section><button id="logoutBtn" hidden>Se déconnecter</button><div id="cloudBadge" hidden>Cloud ADIS · synchronisé</div><aside><div id="brand"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#eeddd0"/><path fill="#C96F91" fill-rule="evenodd" d="M6 35v-2l3-1 11-23h4l11 23 3 1v2H24v-2l4-1-2.5-6H15l-2.5 6 4 1v2zm10-12h8l-4-9Z"/><path fill="#D98EAA" d="m33 6 1.4 4.3L39 12l-4.6 1.6L33 18l-1.6-4.4L27 12l4.4-1.7Z"/></svg>ADIS</div><nav id="nav"></nav><footer><button data-a="backup" id="backup">Sauvegardes</button><div>Stockage local</div></footer></aside>
 <main><header><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="row" id="actions"></div></header><section id="body"></section></main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="heading"></h2><button class="quiet" type="button" data-a="close" aria-label="Fermer">✕</button></div><div class="fields" id="fields"></div><div id="error" role="alert"></div><div class="row" id="buttons"></div></form></dialog><div id="alert" role="status" hidden></div>
 <script>
@@ -185,9 +183,37 @@ function validate(d){
  return d
 }
 try{raw=localStorage.getItem(key);if(raw!==null)db=validate(JSON.parse(raw))}catch{blocked=true}
-function save(next,msg='Enregistré sur cet appareil'){
- validate(next);if(blocked||localStorage.getItem(key)!==raw)throw Error('Stockage indisponible ou modifié dans un autre onglet. Rechargez la page.');
- const data=JSON.stringify(next);localStorage.setItem(key,data);raw=data;db=next;$('modal').close();filter=query='';period='';render();flash(msg)
+// Connexion Supabase : clé publishable uniquement, jamais de clé secrète côté navigateur.
+const SB_URL='https://xcdqqncmtopzgsbnxkkz.supabase.co';
+const SB_KEY='sb_publishable_U84tQeffbRuHw13gkQJT4w_t9WPgD5Y';
+const sessionKey='adis.auth.v1';let authSession=null,cloudUser=null,cloudSaving=false,cloudLoading=false;
+const apiHeaders=()=>({'apikey':SB_KEY,'Authorization':'Bearer '+authSession.access_token,'Content-Type':'application/json'});
+async function requestJson(url,options={}){let r;try{r=await fetch(url,options)}catch(e){throw Error('Connexion au cloud impossible. Vérifie Internet puis réessaie.')}let j={};try{j=await r.json()}catch{}if(!r.ok){const msg=j.message||j.msg||j.error_description||j.details||('Erreur serveur '+r.status);throw Error(msg)}return j}
+async function authRequest(path,body){return requestJson(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{'apikey':SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})}
+async function refreshSession(){if(!authSession?.refresh_token)return false;try{const j=await authRequest('token?grant_type=refresh_token',{refresh_token:authSession.refresh_token});authSession=j;localStorage.setItem(sessionKey,JSON.stringify(j));cloudUser=j.user||cloudUser;return true}catch{return false}}
+async function cloudLoad(){
+ let url=SB_URL+'/rest/v1/adis_data?select=data&user_id=eq.'+encodeURIComponent(cloudUser.id);
+ let rows;try{rows=await requestJson(url,{headers:apiHeaders()})}catch(e){if(!await refreshSession())throw e;rows=await requestJson(url,{headers:apiHeaders()})}
+ // Importer les anciennes données locales si le compte cloud est encore vide.
+ let local=blank();try{const saved=localStorage.getItem(key);if(saved)local=validate(JSON.parse(saved))}catch{}
+ const hasLocal=local.items.length||local.sales.length||local.costs.length||local.people.length;
+ if(rows.length){const remote=validate(rows[0].data),hasRemote=remote.items.length||remote.sales.length||remote.costs.length||remote.people.length;if(!hasRemote&&hasLocal){await cloudSave(local);return local}return remote}
+ await requestJson(SB_URL+'/rest/v1/adis_data',{method:'POST',headers:{...apiHeaders(),'Prefer':'return=minimal'},body:JSON.stringify({user_id:cloudUser.id,data:local})});
+ return local;
+}
+async function cloudSave(d){
+ if(!navigator.onLine)throw Error('Pas de connexion Internet : la modification n’a pas été synchronisée. Reconnecte-toi avant de réessayer.');
+ let r=await fetch(SB_URL+'/rest/v1/adis_data?on_conflict=user_id',{method:'POST',headers:{...apiHeaders(),'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:cloudUser.id,data:d})});
+ if(r.status===401&&await refreshSession())r=await fetch(SB_URL+'/rest/v1/adis_data?on_conflict=user_id',{method:'POST',headers:{...apiHeaders(),'Prefer':'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:cloudUser.id,data:d})});
+ if(!r.ok){let j={};try{j=await r.json()}catch{}throw Error(j.message||j.details||'Sauvegarde cloud impossible ('+r.status+'). Les données de cet appareil ne sont pas confirmées dans le cloud.')}
+}
+function showAuth(message=''){$('authGate').style.display='flex';$('logoutBtn').hidden=true;$('cloudBadge').hidden=true;document.querySelector('aside').style.display='none';document.querySelector('main').style.display='none';$('authError').textContent=message}
+function showApp(){$('authGate').style.display='none';$('logoutBtn').hidden=false;$('cloudBadge').hidden=false;document.querySelector('aside').style.display='';document.querySelector('main').style.display=''}
+async function startApp(){try{const saved=localStorage.getItem(sessionKey);if(saved)authSession=JSON.parse(saved);if(!authSession?.access_token){showAuth();return}if(authSession.expires_at&&authSession.expires_at*1000<Date.now()+60000&&!await refreshSession()){showAuth('Ta session a expiré. Reconnecte-toi.');return}cloudUser=authSession.user;if(!cloudUser?.id){showAuth('Session invalide. Reconnecte-toi.');return}db=await cloudLoad();raw=JSON.stringify(db);localStorage.setItem(key,raw);showApp();render();flash('Données chargées depuis ton espace cloud')}catch(e){showAuth(e.message||'Connexion impossible.')}}
+async function syncFromCloud(){if(!cloudUser||cloudSaving||cloudLoading||!navigator.onLine)return;cloudLoading=true;try{const fresh=await cloudLoad(),data=JSON.stringify(fresh);if(data!==JSON.stringify(db)){db=fresh;raw=data;localStorage.setItem(key,data);render();flash('Données mises à jour depuis ton autre appareil')}}catch(e){flash('Synchronisation : '+e.message)}finally{cloudLoading=false}}
+function save(next,msg='Enregistré dans ADIS'){
+ validate(next);if(blocked||!cloudUser)throw Error('Espace ADIS non connecté. Reconnecte-toi avant de modifier.');if(cloudSaving)throw Error('Une sauvegarde est déjà en cours. Réessaie dans un instant.');
+ cloudSaving=true;cloudSave(next).then(()=>{const data=JSON.stringify(next);localStorage.setItem(key,data);raw=data;db=next;$('modal').close();filter=query='';period='';render();flash(msg+' · synchronisé sur le cloud')}).catch(e=>{$('error').textContent=e.message}).finally(()=>{cloudSaving=false});
 }
 const item=s=>db.items.find(x=>x.id===s.item),person=x=>db.people.find(p=>p.id===x.supplier)?.name||'Sans fournisseur',sale=x=>db.sales.find(s=>s.item===x.id&&!s.back),profit=s=>s.net-s.other-item(s).cost,age=x=>Math.round((Date.parse(today())-Date.parse(x.date))/86400000),signed=n=>'<strong class="'+(n<0?'neg':n>0?'pos':'')+'">'+money(n)+'</strong>';
 function stats(m){
@@ -337,7 +363,10 @@ function act(k,i){
  if(k==='json')download('.json',JSON.stringify(db))
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b)act(...b.dataset.a.split(':'))});
-window.addEventListener('storage',e=>{if(e.key===key||!e.key)flash('Données modifiées ailleurs. Rechargez la page.')});
-render();
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+window.addEventListener('storage',e=>{if(e.key===key||!e.key)syncFromCloud()});
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginBtn');b.disabled=true;b.textContent='Connexion…';$('authError').textContent='';try{const j=await authRequest('token?grant_type=password',{email:$('authEmail').value.trim(),password:$('authPassword').value});authSession=j;cloudUser=j.user;localStorage.setItem(sessionKey,JSON.stringify(j));db=await cloudLoad();raw=JSON.stringify(db);localStorage.setItem(key,raw);showApp();render();flash('Connexion réussie · données cloud chargées')}catch(err){localStorage.removeItem(sessionKey);authSession=null;cloudUser=null;$('authError').textContent=err.message||'Connexion impossible.'}finally{b.disabled=false;b.textContent='Se connecter'}});
+$('logoutBtn').addEventListener('click',()=>{if(!confirm('Se déconnecter de cet espace ADIS ?'))return;localStorage.removeItem(sessionKey);authSession=null;cloudUser=null;db=blank();showAuth('Tu es déconnecté.')});
+window.addEventListener('focus',syncFromCloud);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncFromCloud()});window.addEventListener('online',()=>{if(cloudUser)syncFromCloud()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+showAuth();startApp();
 </script></body></html>
